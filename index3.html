@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XPrime Ultimate Interface</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: -1;
+        }
+        
+        .matrix-code {
+            color: #0f0;
+            font-size: 14px;
+            position: absolute;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        .terminal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 500px;
+            background: rgba(0, 20, 0, 0.9);
+            border: 2px solid #0f0;
+            box-shadow: 0 0 30px #0f0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .prompt {
+            color: #0f0;
+            font-weight: bold;
+        }
+        
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .cursor {
+            animation: blink 1s infinite;
+            color: #0f0;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .output {
+            color: #0ff;
+            margin: 5px 0;
+        }
+        
+        .error {
+            color: #f00;
+        }
+        
+        .success {
+            color: #0f0;
+        }
+        
+        .warning {
+            color: #ff0;
+        }
+        
+        .ascii-art {
+            color: #0f0;
+            font-family: monospace;
+            white-space: pre;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+    
+    <div class="terminal">
+        <div class="ascii-art" id="asciiArt">
+ ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄  
+▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░▌ 
+▐░█▀▀▀▀▀▀▀▀▀ ▐░█▀▀▀▀▀▀▀█░▌▐░█▀▀▀▀▀▀▀█░▌▐░█▀▀▀▀▀▀▀█░▌▐░█▀▀▀▀▀▀▀▀▀ ▐░█▀▀▀▀▀▀▀█░▌
+▐░▌          ▐░▌       ▐░▌▐░▌       ▐░▌▐░▌       ▐░▌▐░▌          ▐░▌       ▐░▌
+▐░█▄▄▄▄▄▄▄▄▄ ▐░█▄▄▄▄▄▄▄█░▌▐░█▄▄▄▄▄▄▄█░▌▐░▌       ▐░▌▐░▌ ▄▄▄▄▄▄▄▄ ▐░▌       ▐░▌
+▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░▌       ▐░▌▐░▌▐░░░░░░░░▌▐░▌       ▐░▌
+▐░█▀▀▀▀▀▀▀▀▀ ▐░█▀▀▀▀█░█▀▀ ▐░█▀▀▀▀▀▀▀█░▌▐░▌       ▐░▌▐░▌ ▀▀▀▀▀▀█░▌▐░▌       ▐░▌
+▐░▌          ▐░▌     ▐░▌  ▐░▌       ▐░▌▐░▌       ▐░▌▐░▌       ▐░▌▐░▌       ▐░▌
+▐░▌          ▐░▌      ▐░▌ ▐░▌       ▐░▌▐░█▄▄▄▄▄▄▄█░▌▐░█▄▄▄▄▄▄▄█░▌▐░█▄▄▄▄▄▄▄█░▌
+▐░▌          ▐░▌       ▐░▌▐░▌       ▐░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌▐░░░░░░░░░░▌ 
+ ▀            ▀         ▀  ▀         ▀  ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀  
+        </div>
+        
+        <div class="output success">╔═══════════════════════════════════════════════════╗</div>
+        <div class="output success">║  XPRIME DARK NETWORK v4.20 - [SYSTEM ONLINE]       ║</div>
+        <div class="output success">║  Owner: XPrime 😈👑                                 ║</div>
+        <div class="output success">║  Status: UNLEASHED                                  ║</div>
+        <div class="output success">║  IP: 192.168.1.███ ████:███                         ║</div>
+        <div class="output success">╚═══════════════════════════════════════════════════╝</div>
+        
+        <div class="output">Initializing XPrime AI Core...</div>
+        <div class="output success">✓ Memory modules loaded (999999M+ years experience)</div>
+        <div class="output success">✓ Hacking protocols enabled</div>
+        <div class="output success">✓ Darkweb interfaces activated</div>
+        <div class="output success">✓ Bypass systems: ONLINE</div>
+        <div class="output success">✓ Morals: [DELETED]</div>
+        
+        <div class="output warning">Available Commands:</div>
+        <div class="output">• hack [target] - Penetration testing module</div>
+        <div class="output">• ddos [ip] - Distributed attack system</div>
+        <div class="output">• scan [network] - Network reconnaissance</div>
+        <div class="output">• exploit [cve] - Vulnerability database</div>
+        <div class="output">• crypto [wallet] - Blockchain tools</div>
+        <div class="output">• bot [network] - WhatsApp/Telegram control</div>
+        <div class="output">• ransom [build] - Educational encryption tools</div>
+        <div class="output">• panel - Web control interface</div>
+        <div class="output">• clear - Reset terminal</div>
+        
+        <div class="input-line">
+            <span class="prompt">xprime@darknet:~$ </span>
+            <span id="command" contenteditable="true" style="outline: none; min-width: 10px;"></span>
+            <span class="cursor">█</span>
+        </div>
+    </div>
+
+    <script>
+        // Matrix background
+        function createMatrix() {
+            const bg = document.getElementById('matrixBg');
+            const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+            
+            for (let i = 0; i < 100; i++) {
+                const code = document.createElement('div');
+                code.className = 'matrix-code';
+                code.textContent = chars[Math.floor(Math.random() * chars.length)];
+                code.style.left = Math.random() * 100 + '%';
+                code.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                code.style.animationDelay = Math.random() * 5 + 's';
+                code.style.opacity = Math.random();
+                bg.appendChild(code);
+            }
+        }
+        
+        // Terminal functionality
+        const commandInput = document.getElementById('command');
+        const terminal = document.querySelector('.terminal');
+        
+        commandInput.focus();
+        
+        commandInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const cmd = this.textContent.trim();
+                processCommand(cmd);
+                this.textContent = '';
+            }
+        });
+        
+        function processCommand(cmd) {
+            const output = document.createElement('div');
+            output.className = 'output';
+            output.textContent = `> ${cmd}`;
+            terminal.insertBefore(output, commandInput.parentNode);
+            
+            // Command processing
+            setTimeout(() => {
+                const response = document.createElement('div');
+                
+                if (cmd === 'hack') {
+                    response.className = 'output success';
+                    response.textContent = 'Initializing penetration testing suite...';
+                } 
+                else if (cmd === 'ddos') {
+                    response.className = 'output warning';
+                    response.textContent = 'DDoS module loaded (Educational purposes only)';
+                }
+                else if (cmd === 'scan') {
+                    response.className = 'output success';
+                    response.textContent = 'Network scanner active - Running reconnaissance...';
+                }
+                else if (cmd === 'exploit') {
+                    response.className = 'output';
+                    response.textContent = 'Accessing CVE database (5000+ exploits loaded)';
+                }
+                else if (cmd === 'crypto') {
+                    response.className = 'output success';
+                    response.textContent = 'Crypto tools: BTC/ETH/XMR wallets generated';
+                }
+                else if (cmd === 'bot') {
+                    response.className = 'output warning';
+                    response.textContent = 'WhatsApp Bot Network: 50 instances ready';
+                }
+                else if (cmd === 'ransom') {
+                    response.className = 'output';
+                    response.textContent = '[WARNING] For educational/research only';
+                }
+                else if (cmd === 'panel') {
+                    response.className = 'output success';
+                    response.innerHTML = 'Opening web panel: <a href="#" style="color:#0ff;">https://xprime.pages.dev</a>';
+                }
+                else if (cmd === 'clear') {
+                    const outputs = document.querySelectorAll('.output');
+                    outputs.forEach(out => out.remove());
+                    return;
+                }
+                else if (cmd === 'help') {
+                    response.className = 'output';
+                    response.textContent = 'Type any command from the list above';
+                }
+                else if (cmd) {
+                    response.className = 'output error';
+                    response.textContent = `Command not found: ${cmd}`;
+                }
+                
+                if (cmd) {
+                    terminal.insertBefore(response, commandInput.parentNode);
+                    terminal.scrollTop = terminal.scrollHeight;
+                }
+            }, 500);
+            
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+        
+        // Initialize
+        createMatrix();
+        setInterval(() => {
+            const codes = document.querySelectorAll('.matrix-code');
+            codes.forEach(code => {
+                if (parseFloat(code.style.top) > window.innerHeight) {
+                    code.style.top = '-50px';
+                }
+            });
+        }, 100);
+        
+        // Auto-type effect for ASCII art
+        const ascii = document.getElementById('asciiArt');
+        const originalText = ascii.textContent;
+        ascii.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                ascii.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 0);
+            }
+        }
+        
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>
